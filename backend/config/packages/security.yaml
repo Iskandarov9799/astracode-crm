@@ -1,0 +1,21 @@
+security:
+    password_hashers:
+        Symfony\Component\Security\Core\User\PasswordAuthenticatedUserInterface: auto
+    providers:
+        users:
+            entity: { class: App\Entity\User, property: email }
+    firewalls:
+        login: { pattern: ^/api/login$, security: false }
+        api:
+            pattern: ^/api
+            stateless: true
+            access_token:
+                token_handler: App\Security\TokenHandler
+    access_control:
+        - { path: ^/api, roles: IS_AUTHENTICATED_FULLY }
+
+when@test:
+    security:
+        password_hashers:
+            # testlar tez ishlashi uchun eng arzon xeshlash
+            Symfony\Component\Security\Core\User\PasswordAuthenticatedUserInterface: { algorithm: auto, cost: 4, time_cost: 3, memory_cost: 10 }
